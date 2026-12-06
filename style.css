@@ -697,6 +697,7 @@ body{font-weight:400;letter-spacing:.005em}
 .ph7 figcaption a,.src7 a,.srcs7 a{color:var(--dim);text-decoration:underline;text-underline-offset:3px}
 .he7{margin:26px 0 0;border-top:1px solid var(--line2);padding-top:14px}
 .he7 summary{cursor:pointer;color:var(--gold2);font-size:14px}
+.he7:not([open])>:not(summary){display:none}
 .tags7{display:flex;flex-wrap:wrap;gap:8px}
 .tags7 span{padding:6px 12px;border:1px solid var(--line);border-radius:999px;font-size:13px;color:var(--gold2)}
 .srcs7{margin-top:28px}
@@ -984,3 +985,23 @@ main .h3{font:500 clamp(24px,3vw,30px)/1.2 var(--serif);color:var(--ivory);margi
 .mo7d li{grid-template-rows:auto 1fr}
 
 .su7s{grid-column:1/-1;justify-self:start;min-height:44px;padding:0 18px;border:1px solid var(--gold);background:none;color:var(--ivory);font-size:15px;cursor:pointer;margin:-6px 0 6px}
+/* Lot 03/12 : dédicace fine, Waze sur accueil/listes/grandes fiches, bouton Partager */
+.ded7{margin:0 0 14px;padding:6px 0;padding-inline:14px 0;border-inline-start:1.5px solid rgba(201,164,92,.48);max-width:540px}
+.ded7 p{margin:0;font:italic 400 14.5px/1.45 var(--serif);color:rgba(244,236,220,.88)}
+[dir=rtl] .ded7 p{font:400 15.5px/1.5 var(--heb)}
+.ded7 .ded7h{margin-top:4px;font:500 15px/1.2 var(--heb);font-style:normal;color:var(--gold2);letter-spacing:.02em}
+.pr7b .hero .in{padding-top:168px}
+@media (max-width:640px){.pr7b .hero .in{padding-top:156px}.ded7{max-width:calc(100% - 82px);margin-bottom:12px;padding-block:3px}.ded7 p{font-size:13.5px;line-height:1.38}.ded7 .ded7h{font-size:14px}}
+.su7nm{color:inherit;text-decoration:none}
+.su7nm:hover b{color:var(--gold2)}
+.su7act{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:auto;padding-top:8px}
+.su7f{font-size:13.5px;color:var(--gold2);text-decoration:none;padding:6px 0}
+.su7w,.wz7{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;min-height:34px;border:1px solid rgba(201,164,92,.55);border-radius:999px;font-size:12.5px;font-weight:500;color:var(--gold2);background:rgba(201,164,92,.09);text-decoration:none;white-space:nowrap;position:relative;z-index:2}
+.su7w:hover,.wz7:hover{background:rgba(201,164,92,.22);border-color:var(--gold2);color:var(--ivory)}
+.t7 .wz7{margin-top:8px}
+.au7w{display:inline-flex;align-items:center;margin-inline-start:8px;min-height:32px;font-size:12.5px!important;color:var(--gold2)!important;text-decoration:none!important;border:1px solid rgba(201,164,92,.45);border-radius:999px;padding:3px 10px!important}
+.ev .wz7,.mo7l .wz7,.vf7+.wz7{margin-inline-start:8px;padding:4px 10px;min-height:32px;font-size:12px}
+.mo7l{display:flex!important;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.sh7 svg{width:16px;height:16px;flex:none}
+.td7a{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.fhero .do{margin-top:24px}
