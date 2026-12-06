@@ -1,4 +1,4 @@
-window.VER7='mxc7';window.NOM7='tsadikim';
+window.VER7='mxcc';window.NOM7='tsadikim';
 (function(){
   var I=window.I18N||{};
   var pad=function(n){return String(n).padStart(2,'0')};
@@ -349,8 +349,8 @@ var R7=(function(){
       if(!HT||!day||day<1||day>8)return;
       hanBox.textContent='';
       var top=E('div','han7top');
-      var men=E('span','han7m');men.setAttribute('aria-hidden','true');
-      for(var c=1;c<=9;c++){var st=E('i',c===5?'han7sh on':((c<5?c:c-1)<=day?'on':''));men.appendChild(st)}
+      var men=E('span','han7m');men.setAttribute('aria-hidden','true');men.setAttribute('dir','ltr');
+      for(var c=1;c<=9;c++){var rank=c>5?(10-c):(9-c);var st=E('i',c===5?'han7sh on':(rank<=day?'on':''));men.appendChild(st)}
       top.append(men,E('span','han7k',HT.kick(day)));
       var grid=E('div','han7g');
       var ph=E('a','han7p');ph.href='/'+L+'/t/matityahou-ben-yohanan-cohen-gadol/';ph.setAttribute('aria-label',HT.btn);

@@ -1009,7 +1009,7 @@ main .h3{font:500 clamp(24px,3vw,30px)/1.2 var(--serif);color:var(--ivory);margi
 .han7{position:relative;z-index:3;max-width:650px;margin:0 0 22px;padding:15px 18px;border:1px solid rgba(233,205,143,.62);border-radius:4px;background:linear-gradient(135deg,rgba(201,164,92,.2),rgba(16,20,36,.88) 46%,rgba(8,11,22,.94));box-shadow:0 16px 46px rgba(0,0,0,.55),0 0 28px rgba(233,185,90,.16);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .han7[hidden]{display:none!important}
 .han7top{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;margin-bottom:11px;padding-bottom:10px;border-bottom:1px solid rgba(201,164,92,.25)}
-.han7m{display:inline-flex;align-items:flex-end;gap:4px;height:20px;padding-inline:2px}
+.han7m{display:inline-flex;direction:ltr;align-items:flex-end;gap:4px;height:20px;padding-inline:2px}
 .han7m i{position:relative;display:block;width:3px;height:10px;border-radius:1px;background:rgba(244,236,220,.26)}
 .han7m i.han7sh{height:14px}
 .han7m i.on{background:linear-gradient(180deg,#fff2c6,#c9a45c)}
