@@ -1,4 +1,4 @@
-window.VER7='mxbw';window.NOM7='tsadikim';
+window.VER7='mxc7';window.NOM7='tsadikim';
 (function(){
   var I=window.I18N||{};
   var pad=function(n){return String(n).padStart(2,'0')};
@@ -336,6 +336,42 @@ var R7=(function(){
   if(now>=coucher(iso))iso=new Date(Date.parse(iso+'T12:00:00Z')+864e5).toISOString().slice(0,10);
   var E=function(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
   var civ=function(i){return new Intl.DateTimeFormat({fr:'fr-FR',en:'en-GB',he:'he-IL'}[L],{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(i+'T12:00:00Z'))};
+  // Bandeau Hanouca + Matityahou (06/12, Mickaël) : affiché automatiquement durant les 8 jours de Hanouca
+  var hanBox=document.querySelector('[data-han7]');
+  if(hanBox){
+    var HT={
+      fr:{kick:function(d){return 'Hanouca 5787 · '+(d===1?'1er jour':d===8?'8e jour · Zot Hanouca':d+'e jour')},title:'Hanouca Samea’h — Rendez-vous chez Matityahou',body:'Durant tout Hanouca, il est recommandé de se rendre sur le kever de Matityahou ben Yohanan, Cohen Gadol (Modi’in, forêt de Ben Shemen).',btn:'Fiche de Matityahou',waze:'Y aller avec Waze'},
+      en:{kick:function(d){return 'Chanukah 5787 · Day '+d+(d===8?' · Zot Chanukah':'')},title:'Happy Chanukah — Visit Matityahou',body:'Throughout Chanukah, it is customary to visit the resting place of Matityahou ben Yohanan, Kohen Gadol (Modi’in, Ben Shemen Forest).',btn:'Matityahou’s page',waze:'Go with Waze'},
+      he:{kick:function(d){return 'חנוכה תשפ״ז · נר '+['ראשון','שני','שלישי','רביעי','חמישי','שישי','שביעי','שמיני'][d-1]+(d===8?' · זאת חנוכה':'')},title:'חנוכה שמח – מומלץ לפקוד את ציון מתתיהו הכהן',body:'בכל ימי החנוכה מומלץ לעלות לציון מתתיהו בן יוחנן כהן גדול (קברי המכבים, יער בן שמן).',btn:'לעמוד הציון',waze:'ניווט בווייז'}
+    }[L];
+    var hForce=(location.search.match(/[?&]hanouca=([1-8])/)||[])[1];
+    var renderHan=function(day){
+      if(!HT||!day||day<1||day>8)return;
+      hanBox.textContent='';
+      var top=E('div','han7top');
+      var men=E('span','han7m');men.setAttribute('aria-hidden','true');
+      for(var c=1;c<=9;c++){var st=E('i',c===5?'han7sh on':((c<5?c:c-1)<=day?'on':''));men.appendChild(st)}
+      top.append(men,E('span','han7k',HT.kick(day)));
+      var grid=E('div','han7g');
+      var ph=E('a','han7p');ph.href='/'+L+'/t/matityahou-ben-yohanan-cohen-gadol/';ph.setAttribute('aria-label',HT.btn);
+      var im=E('img');im.src='/hilloulot/img/ph/m191_s.webp';im.alt='';im.width=84;im.height=84;im.decoding='async';ph.appendChild(im);
+      var tx=E('div','han7tx');
+      tx.append(E('strong','han7t',HT.title),E('p','han7b',HT.body));
+      var act=E('div','han7act');
+      var a1=E('a','btn solid han7btn',HT.btn);a1.href='/'+L+'/t/matityahou-ben-yohanan-cohen-gadol/';a1.appendChild(E('span','ar'));
+      var a2=E('a','btn han7wz',HT.waze);a2.href='https://waze.com/ul?ll=31.92976,34.99419&navigate=yes';a2.target='_blank';a2.rel='noopener';
+      act.append(a1,a2);tx.appendChild(act);
+      grid.append(ph,tx);
+      hanBox.append(top,grid);
+      hanBox.hidden=false;
+    };
+    if(hForce)renderHan(+hForce);
+    else fetch('/hilloulot/fr/days.json').then(function(r){return r.json()}).then(function(D){
+      var evs=(D[iso]&&D[iso].e)||[];
+      var hf=evs.find(function(e){return e.c==='fete'&&/Hanoukka/i.test(e.t)});
+      if(hf){var m=hf.t.match(/(\d+)/);renderHan(m?+m[1]:1)}
+    }).catch(function(){});
+  }
   fetch(hero.dataset.hil).then(function(r){return r.json()}).then(function(H){
     var jour=H.filter(function(x){return x.i===iso}).sort(function(a,b){return b.w-a.w||b.s-a.s}),suite=H.filter(function(x){return x.i>iso}).sort(function(a,b){return a.i<b.i?-1:a.i>b.i?1:b.w-a.w||b.s-a.s})[0];
     var x=jour[0]||suite; if(!x)return;
@@ -483,8 +519,8 @@ Promise.all(['days','hil'].map(function(f){return fetch('/'+l+'/'+f+'.json').the
  function jours(){var o=[],n;for(n=sens>0?0:1;n<(sens>0?22:22);n++){var k=add(n*sens);if(D[k])o.push([n*sens,k])}return o}
  function nom(n,k){return n===0?T.td:n===1?T.ts:n===2?T.ap:n===-1?T.h:n===-2?T.ah:civ(k).split(/[ ,]/)[l==='he'?1:0]}
  function hil(k){return D[k].e.filter(function(e){return e.c==='hil'&&e.u})}
- function montre(k,b){bande.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});liste.textContent='';var L=hil(k);var t=E('p','su7t',D[k].h+' · '+civ(k));liste.appendChild(t);var sj=E('button','su7s',T.sj);sj.type='button';sj.onclick=function(){var d={title:D[k].h,text:D[k].h+' · '+civ(k)+(L.length?' : '+L.slice(0,3).map(function(e){return e.t}).join(', '):''),url:location.origin+'/'+l+'/?j='+k};if(navigator.share)navigator.share(d).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(d.text+' '+d.url).then(function(){sj.textContent=T.co;setTimeout(function(){sj.textContent=T.sj},2200)})};liste.appendChild(sj);if(pret)try{history.replaceState(null,'','/'+l+'/?j='+k)}catch(e){}var A=autres(k);A.forEach(function(e){var x=E(e.u?'a':'p','su7e c7-'+e.c);if(e.u)x.href=e.u;x.append(E('small','',EV[e.c]||''),E('b','',e.t));liste.appendChild(x)});if(!L.length&&!A.length)liste.appendChild(E('p','su7v',T.n));
-  L.forEach(function(e,i){var x=H[e.u]||{},c=E('div','su7c');c.style.setProperty('--i',i);var f=E('a','su7i');f.href=e.u;f.setAttribute('aria-label',e.t);if(x.b){var im=E('img');im.src=x.b.replace(/(\/ph\/[^/]+)(?<!_s)\.webp$/,'$1_s.webp');im.alt='';im.loading='lazy';im.decoding='async';im.onerror=function(){this.remove()};f.appendChild(im)}c.appendChild(f);var d=E('div','su7d');var na=E('a','su7nm');na.href=e.u;na.appendChild(E('b','',e.t));d.appendChild(na);if(l!=='he'&&x.h)d.appendChild(E('span','su7h',x.h)).lang='he';if(x.r)d.appendChild(E('span','su7r',x.r));if(e.pl)d.appendChild(E('small','',e.pl));var act=E('div','su7act');var vf=E('a','su7f',T.v);vf.href=e.u;act.appendChild(vf);var g=x.g||e.g;if(g){var wz=E('a','su7w',T.w);wz.href='https://waze.com/ul?ll='+g[0]+','+g[1]+'&navigate=yes';wz.target='_blank';wz.rel='noopener';act.appendChild(wz)}else if(x.wz&&x.wz.length){x.wz.forEach(function(z){var wz=E('a','su7w','Waze · '+z.l);wz.href=z.u;wz.target='_blank';wz.rel='noopener';act.appendChild(wz)})}d.appendChild(act);c.appendChild(d);liste.appendChild(c)})}
+ function montre(k,b){bande.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});liste.textContent='';var L=hil(k);var t=E('p','su7t',D[k].h+' · '+civ(k));liste.appendChild(t);var sj=E('button','su7s',T.sj);sj.type='button';sj.onclick=function(){var d={title:D[k].h,text:D[k].h+' · '+civ(k)+(L.length?' : '+L.slice(0,3).map(function(e){return e.t}).join(', '):''),url:location.origin+'/'+l+'/?j='+k};if(navigator.share)navigator.share(d).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(d.text+' '+d.url).then(function(){sj.textContent=T.co;setTimeout(function(){sj.textContent=T.sj},2200)})};liste.appendChild(sj);if(pret)try{history.replaceState(null,'','/'+l+'/?j='+k)}catch(e){}var A=autres(k);A.forEach(function(e){var isH=e.c==='fete'&&/Hanoukka|Chanukah|חנוכה/i.test(e.t);var x=E(isH?'div':(e.u?'a':'p'),'su7e c7-'+e.c+(isH?' han7e':''));if(!isH&&e.u)x.href=e.u;x.append(E('small','',EV[e.c]||''),E('b','',e.t));if(isH){var hm={fr:['Durant tout Hanouca : se rendre chez Matityahou (Modi’in)','Fiche Matityahou','Y aller avec Waze'],en:['Throughout Chanukah: visit Matityahou (Modi’in)','Matityahou’s page','Go with Waze'],he:['בכל ימי החנוכה מומלץ לעלות לציון מתתיהו הכהן (קברי המכבים)','לעמוד הציון','ניווט בווייז']}[l];if(hm){x.appendChild(E('span','han7es',hm[0]));var ha=E('div','su7act');var hl=E('a','su7f',hm[1]);hl.href='/'+l+'/t/matityahou-ben-yohanan-cohen-gadol/';var hw=E('a','su7w',hm[2]);hw.href='https://waze.com/ul?ll=31.92976,34.99419&navigate=yes';hw.target='_blank';hw.rel='noopener';ha.append(hl,hw);x.appendChild(ha)}}liste.appendChild(x)});if(!L.length&&!A.length)liste.appendChild(E('p','su7v',T.n));
+  L.forEach(function(e,i){var x=H[e.u]||{},c=E('div','su7c');c.style.setProperty('--i',i);var f=E('a','su7i');f.href=e.u;f.setAttribute('aria-label',e.t);var imSrc=x.t||(x.b?x.b.replace(/(\/ph\/[^/]+)(?<!_s)\.webp$/,'$1_s.webp'):'');if(imSrc){var im=E('img');im.src=imSrc;im.alt='';im.loading='lazy';im.decoding='async';im.onerror=function(){this.remove()};f.appendChild(im)}c.appendChild(f);var d=E('div','su7d');var na=E('a','su7nm');na.href=e.u;na.appendChild(E('b','',e.t));d.appendChild(na);if(l!=='he'&&x.h)d.appendChild(E('span','su7h',x.h)).lang='he';if(x.r)d.appendChild(E('span','su7r',x.r));if(e.pl)d.appendChild(E('small','',e.pl));var act=E('div','su7act');var vf=E('a','su7f',T.v);vf.href=e.u;act.appendChild(vf);var g=x.g||e.g;if(g){var wz=E('a','su7w',T.w);wz.href='https://waze.com/ul?ll='+g[0]+','+g[1]+'&navigate=yes';wz.target='_blank';wz.rel='noopener';act.appendChild(wz)}else if(x.wz&&x.wz.length){x.wz.forEach(function(z){var wz=E('a','su7w','Waze · '+z.l);wz.href=z.u;wz.target='_blank';wz.rel='noopener';act.appendChild(wz)})}d.appendChild(act);c.appendChild(d);liste.appendChild(c)})}
  function dessine(){ba.setAttribute('aria-pressed',sens>0);bp.setAttribute('aria-pressed',sens<0);bande.textContent='';var P=null;jours().forEach(function(j,i){var n=hil(j[1]).length,b=E('button','su7j');b.type='button';b.append(E('small','',nom(j[0],j[1])),E('b','',D[j[1]].h.replace(/ (5\d{3}|תשפ״[א-ת])$/,'')));var fl=E('span','su7f');fl.setAttribute('aria-hidden','true');for(var q=0;q<Math.min(n,5);q++)fl.appendChild(E('i'));b.appendChild(fl,E('span','su7k',n?T.c(n):'—'));b.onclick=function(){montre(j[1],b);b.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})};bande.appendChild(b);if(!P||(sens>0&&i===1))P=[j[1],b]});bande.scrollLeft=0;if(P)montre(P[0],P[1])}
 
  // le mois hébreu en entier : une case par jour, flammes pour les hilloulot, pastilles pour les grands jours

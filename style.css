@@ -1005,3 +1005,27 @@ main .h3{font:500 clamp(24px,3vw,30px)/1.2 var(--serif);color:var(--ivory);margi
 .sh7 svg{width:16px;height:16px;flex:none}
 .td7a{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .fhero .do{margin-top:24px}
+/* Lot 06/12 : bandeau Hanouca + Matityahou dès l'accueil */
+.han7{position:relative;z-index:3;max-width:650px;margin:0 0 22px;padding:15px 18px;border:1px solid rgba(233,205,143,.62);border-radius:4px;background:linear-gradient(135deg,rgba(201,164,92,.2),rgba(16,20,36,.88) 46%,rgba(8,11,22,.94));box-shadow:0 16px 46px rgba(0,0,0,.55),0 0 28px rgba(233,185,90,.16);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.han7[hidden]{display:none!important}
+.han7top{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;margin-bottom:11px;padding-bottom:10px;border-bottom:1px solid rgba(201,164,92,.25)}
+.han7m{display:inline-flex;align-items:flex-end;gap:4px;height:20px;padding-inline:2px}
+.han7m i{position:relative;display:block;width:3px;height:10px;border-radius:1px;background:rgba(244,236,220,.26)}
+.han7m i.han7sh{height:14px}
+.han7m i.on{background:linear-gradient(180deg,#fff2c6,#c9a45c)}
+.han7m i.on::before{content:"";position:absolute;left:50%;bottom:100%;width:6px;height:9px;margin-bottom:1px;transform:translateX(-50%);border-radius:50% 50% 50% 50%/68% 68% 32% 32%;background:radial-gradient(ellipse at 50% 75%,#fff9e2 0 28%,#ffc457 58%,rgba(255,115,20,.88) 84%,transparent);box-shadow:0 0 7px rgba(255,180,70,.75)}
+.han7k{font:600 12px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#ffe2a0}
+[dir=rtl] .han7k{font-family:var(--hebsans);letter-spacing:.03em;text-transform:none;font-size:13.5px}
+.han7g{display:grid;grid-template-columns:84px 1fr;gap:14px;align-items:start}
+.han7p{display:block;width:84px;height:84px;border-radius:3px;overflow:hidden;border:1px solid rgba(201,164,92,.55);background:var(--n1);flex:none}
+.han7p img{width:100%;height:100%;object-fit:cover;display:block}
+.han7tx{min-width:0}
+.han7t{display:block;font:500 clamp(19px,2.1vw,23px)/1.2 var(--serif);color:#fff6df;margin:0 0 5px}
+[dir=rtl] .han7t{font-family:var(--heb)}
+.han7b{margin:0 0 12px;font-size:14.5px;line-height:1.48;color:rgba(244,236,220,.88)}
+.han7act{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+.han7btn,.han7wz{min-height:40px!important;padding:9px 15px!important;font-size:12.5px!important;letter-spacing:.06em}
+.han7wz{border-color:rgba(233,205,143,.6)!important;color:#ffe2a0!important}
+.han7e{grid-column:1/-1;border-inline-start-width:4px;background:linear-gradient(135deg,rgba(201,164,92,.18),rgba(8,10,18,.86))}
+.han7es{font-size:14.5px;line-height:1.45;color:rgba(244,236,220,.86)}
+@media (max-width:640px){.han7{padding:13px 14px;margin-bottom:18px}.han7g{grid-template-columns:68px 1fr;gap:12px}.han7p{width:68px;height:68px}.han7t{font-size:18px}.han7b{font-size:13.5px;margin-bottom:10px}.han7btn,.han7wz{min-height:38px!important;padding:8px 12px!important;font-size:12px!important}}
